@@ -1,0 +1,2 @@
+src/lib/crc32.lo: \
+ /var/www/html/PhpOther/my_docker/services/php84/xdebug/src/lib/crc32.c

@@ -1,0 +1,3 @@
+src/lib/set.lo: \
+ /var/www/html/PhpOther/my_docker/services/php84/xdebug/src/lib/set.c \
+ /var/www/html/PhpOther/my_docker/services/php84/xdebug/src/lib/set.h

@@ -1,0 +1,30 @@
+-include src/memcache.dep
+src/memcache.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache.c -o src/memcache.lo  -MMD -MF src/memcache.dep -MT src/memcache.lo
+-include src/memcache_pool.dep
+src/memcache_pool.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_pool.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_pool.c -o src/memcache_pool.lo  -MMD -MF src/memcache_pool.dep -MT src/memcache_pool.lo
+-include src/memcache_queue.dep
+src/memcache_queue.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_queue.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_queue.c -o src/memcache_queue.lo  -MMD -MF src/memcache_queue.dep -MT src/memcache_queue.lo
+-include src/memcache_ascii_protocol.dep
+src/memcache_ascii_protocol.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_ascii_protocol.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_ascii_protocol.c -o src/memcache_ascii_protocol.lo  -MMD -MF src/memcache_ascii_protocol.dep -MT src/memcache_ascii_protocol.lo
+-include src/memcache_binary_protocol.dep
+src/memcache_binary_protocol.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_binary_protocol.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_binary_protocol.c -o src/memcache_binary_protocol.lo  -MMD -MF src/memcache_binary_protocol.dep -MT src/memcache_binary_protocol.lo
+-include src/memcache_standard_hash.dep
+src/memcache_standard_hash.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_standard_hash.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_standard_hash.c -o src/memcache_standard_hash.lo  -MMD -MF src/memcache_standard_hash.dep -MT src/memcache_standard_hash.lo
+-include src/memcache_consistent_hash.dep
+src/memcache_consistent_hash.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_consistent_hash.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_consistent_hash.c -o src/memcache_consistent_hash.lo  -MMD -MF src/memcache_consistent_hash.dep -MT src/memcache_consistent_hash.lo
+-include src/memcache_session.dep
+src/memcache_session.lo: /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_session.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/var/www/html/PhpOther/my_docker/services/php84/memcache $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)  -I/usr/local/include/php -DZEND_COMPILE_DL_EXT=1 -c /var/www/html/PhpOther/my_docker/services/php84/memcache/src/memcache_session.c -o src/memcache_session.lo  -MMD -MF src/memcache_session.dep -MT src/memcache_session.lo
+$(phplibdir)/memcache.la: ./memcache.la
+	$(LIBTOOL) --tag=CC --mode=install cp ./memcache.la $(phplibdir)
+
+./memcache.la: $(shared_objects_memcache) $(MEMCACHE_SHARED_DEPENDENCIES)
+	$(LIBTOOL) --tag=CC --mode=link $(CC) -shared $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS) $(LDFLAGS)  -o $@ -export-dynamic -avoid-version -prefer-pic -module -rpath $(phplibdir) $(EXTRA_LDFLAGS) $(shared_objects_memcache) $(MEMCACHE_SHARED_LIBADD)
+

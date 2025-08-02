@@ -1,0 +1,34 @@
+[client]
+port                    = 3306
+default-character-set   = utf8mb4
+
+
+[mysqld]
+user                    = mysql
+port                    = 3306
+# SQL模式配置(禁用存储引擎自动替换,禁止自动创建用户)
+sql_mode                = "NO_ENGINE_SUBSTITUTION,NO_AUTO_CREATE_USER"
+# 绑定地址设置，0.0.0.0表示允许所有IP连接
+bind-address            = 0.0.0.0
+
+default-storage-engine  = InnoDB
+default-authentication-plugin   = mysql_native_password
+character-set-server    = utf8mb4
+
+explicit_defaults_for_timestamp=true
+
+slow_query_log
+long_query_time         = 3
+slow-query-log-file     = /var/log/mysql/mysql.slow.log
+log-error               = /var/log/mysql/mysql.error.log
+
+default-time-zone       = '+8:00'
+
+# 二进制日志与复制配置（优化增强）
+log-bin                 = mysql-bin
+binlog-format           = ROW
+server_id               = 1
+binlog_rows_query_log_events=on #在 ROW 模式下，额外记录产生行级变更的原始 SQL 语句
+
+[mysql]
+default-character-set   = utf8mb4

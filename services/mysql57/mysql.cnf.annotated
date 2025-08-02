@@ -1,0 +1,81 @@
+# MySQL 配置文件说明
+
+## 概述
+
+该配置文件 ([mysql.cnf](file://D:\Code\PhpOther\my_docker\services\mysql57\mysql.cnf)) 用于配置 MySQL 服务器实例的各项参数，包括客户端配置、服务器配置、性能优化、安全设置等。
+
+## 配置段说明
+
+### [client] 客户端配置段
+- [port](file://D:\Code\PhpOther\my_docker\services\php74\extensions\redis\common.h#L289-L289): 客户端连接端口，设置为3306
+- `default-character-set`: 默认字符集设置为utf8mb4
+
+### [mysql] MySQL命令行工具配置
+- `default-character-set`: 命令行工具默认字符集设置为utf8mb4
+
+### [mysqld] MySQL服务端配置
+
+#### 基础配置
+- [user](file://D:\Code\PhpOther\my_docker\services\php74\extensions\redis\common.h#L290-L290): 运行MySQL服务的用户，设置为mysql
+- [port](file://D:\Code\PhpOther\my_docker\services\php74\extensions\redis\common.h#L289-L289): MySQL服务监听端口，设置为3306
+- `default-storage-engine`: 默认存储引擎，设置为InnoDB
+- `default-authentication-plugin`: 默认认证插件，设置为mysql_native_password
+
+#### 字符集配置
+- `character-set-server`: 服务器默认字符集，设置为utf8mb4
+- `collation-server`: 服务器默认排序规则，设置为utf8mb4_unicode_ci
+- `init_connect`: 连接时初始化命令，设置为'SET NAMES utf8mb4'
+- `skip-character-set-client-handshake`: 跳过客户端字符集握手
+
+#### 安全配置
+- `secure_file_priv`: 限制文件操作的目录，设置为/var/lib/mysql
+- `symbolic-links`: 是否允许符号链接，设置为0（禁用）
+- `explicit_defaults_for_timestamp`: 时间戳默认值处理方式，设置为true
+
+#### 内存与性能配置
+- `key_buffer_size`: MyISAM索引缓存大小，设置为256M
+- `innodb_buffer_pool_size`: InnoDB缓冲池大小，设置为2G（建议设为内存的50-70%）
+- `innodb_log_file_size`: InnoDB Redo日志大小，设置为256M
+- `max_connections`: 最大连接数，设置为200
+- 注释掉的配置项：
+  - `tmp_table_size`和`max_heap_table_size`: 内存临时表限制
+  - `query_cache_type`和`query_cache_size`: 查询缓存相关设置
+
+#### 日志配置
+- `slow_query_log`: 慢查询日志开关，设置为on
+- `long_query_time`: 慢查询阈值，设置为3秒
+- `slow_query_log_file`: 慢查询日志文件路径
+- `log_error`: 错误日志文件路径
+- `log_error_verbosity`: 错误日志详细度，2表示记录ERROR和WARNING级别
+- `general_log`: 常规查询日志开关，设置为off
+- `general_log_file`: 常规查询日志文件路径
+
+#### 时区配置
+- `default-time-zone`: 默认时区，设置为'+8:00'
+
+#### 二进制日志与复制配置
+- `log-bin`: 二进制日志文件名前缀，设置为mysql-bin
+- `binlog-format`: 二进制日志格式，设置为ROW
+- `server_id`: 服务器ID，设置为1
+- `binlog_rows_query_log_events`: 是否在ROW模式下记录SQL语句，设置为on
+- 注释掉的配置项：
+  - `expire_logs_days`: 自动清理binlog的天数
+  - `gtid_mode`和`enforce_gtid_consistency`: GTID相关设置
+
+#### 连接控制
+- `wait_timeout`: 非交互连接超时时间，设置为300秒
+- `interactive_timeout`: 交互式连接超时时间，设置为300秒
+
+#### 表名大小写敏感
+- `lower_case_table_names`: 表名大小写处理方式，设置为1（不区分大小写）
+
+#### SQL模式配置
+- `sql_mode`: SQL模式设置，禁用存储引擎自动替换和自动创建用户
+- `skip-grant-tables`: 跳过权限表（注意：此选项会绕过所有权限检查，仅用于紧急情况）
+
+## 注意事项
+
+1. 当前配置中启用了`skip-grant-tables`选项，这会使数据库忽略所有权限检查，仅应在紧急情况下使用，正常使用时应注释掉该行。
+2. 部分配置项被注释掉，如需启用可取消注释并根据实际需求调整参数值。
+3. `innodb_buffer_pool_size`设置为2G，应根据实际服务器内存大小进行调整。
+4. 日志文件路径需要确保MySQL进程有写入权限。

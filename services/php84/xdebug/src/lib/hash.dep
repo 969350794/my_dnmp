@@ -1,0 +1,4 @@
+src/lib/hash.lo: \
+ /var/www/html/PhpOther/my_docker/services/php84/xdebug/src/lib/hash.c \
+ /var/www/html/PhpOther/my_docker/services/php84/xdebug/src/lib/hash.h \
+ /var/www/html/PhpOther/my_docker/services/php84/xdebug/src/lib/llist.h
